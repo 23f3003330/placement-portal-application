@@ -1,7 +1,7 @@
 # main app file for the placement portal
 # sets up flask, db, blueprints, and seeds the admin user
 
-from flask import Flask, redirect
+from flask import Flask, redirect, render_template
 from werkzeug.security import generate_password_hash
 from models import db
 from models.model import User
@@ -45,6 +45,12 @@ app.register_blueprint(student_bp, url_prefix='/student')
 @app.route('/')
 def home():
     return redirect('/auth/login')
+
+
+# catch bad urls and show a nicer page
+@app.errorhandler(404)
+def page_not_found(_):
+    return render_template('404.html'), 404
 
 
 if __name__ == '__main__':
