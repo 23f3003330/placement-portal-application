@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">{{ drive.job_title }}</h2>
+
+<!-- drive info card -->
+<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+    <div class="card-body">
+        <h4 class="text-light">{{ drive.job_title }}</h4>
+        <p class="text-secondary mb-1"><i class="bi bi-building"></i> {{ drive.company.company_name }}</p>
+        <p class="text-secondary mb-1"><i class="bi bi-geo-alt"></i> Location: {{ drive.location or 'not specified' }}</p>
+        <p class="text-secondary mb-1"><i class="bi bi-cash"></i> Salary: {{ drive.salary or 'not specified' }}</p>
+        <p class="text-secondary mb-2"><i class="bi bi-calendar"></i> Deadline: {{ drive.deadline }}</p>
+
+        {% if drive.description %}
+        <hr class="border-secondary">
+        <h6 class="text-light">Description</h6>
+        <p class="text-secondary">{{ drive.description }}</p>
+        {% endif %}
+
+        {% if drive.eligibility_criteria %}
+        <h6 class="text-light">Eligibility Criteria</h6>
+        <p class="text-secondary">{{ drive.eligibility_criteria }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- apply section -->
+<div class="card border-secondary mb-3" style="background-color: #2b3035;">
+    <div class="card-body">
+        {% if student.is_blacklisted %}
+            <p class="text-danger mb-0"><i class="bi bi-exclamation-triangle"></i> you are blacklisted and cannot apply</p>
+
+        {% elif already_applied %}
+            <p class="text-light mb-1">you already applied to this drive</p>
+            <p class="mb-0">
+                Status:
+                {% if application.status == 'Applied' %}
+                    <span class="badge bg-primary">Applied</span>
+                {% elif application.status == 'Shortlisted' %}
+                    <span class="badge bg-warning text-dark">Shortlisted</span>
+                {% elif application.status == 'Selected' %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif application.status == 'Rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+                {% if application.remark %}
+                    <br><small class="text-secondary mt-1">Remark: {{ application.remark }}</small>
+                {% endif %}
+            </p>
+
+        {% else %}
+            <form method="POST" action="/student/apply/{{ drive.id }}">
+                <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> Apply Now</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<a href="/student/drives" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Drives</a>
+{% endblock %}

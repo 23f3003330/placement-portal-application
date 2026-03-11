@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-search"></i> Browse Drives</h2>
+
+<!-- blacklist warning -->
+{% if student.is_blacklisted %}
+<div class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i> your account has been blacklisted. you cannot apply to drives.
+</div>
+{% endif %}
+
+<!-- search form -->
+<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+    <div class="card-body">
+        <form method="GET" action="/student/drives" class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="q" class="form-control bg-dark text-light border-secondary"
+                       placeholder="search by title or keywords" value="{{ request.args.get('q', '') }}">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="company" class="form-control bg-dark text-light border-secondary"
+                       placeholder="filter by company" value="{{ request.args.get('company', '') }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-light w-100">Search</button>
+            </div>
+            <div class="col-md-2">
+                {% if request.args.get('q') or request.args.get('company') %}
+                    <a href="/student/drives" class="btn btn-outline-secondary w-100">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- drives list -->
+{% if drives %}
+<div class="row">
+    {% for d in drives %}
+    <div class="col-md-6 mb-3">
+        <div class="card border-secondary" style="background-color: #2b3035;">
+            <div class="card-body">
+                <h5 class="text-light">{{ d.job_title }}</h5>
+                <p class="text-secondary mb-1"><i class="bi bi-building"></i> {{ d.company.company_name }}</p>
+                <p class="text-secondary mb-1">
+                    {% if d.location %}<i class="bi bi-geo-alt"></i> {{ d.location }} &nbsp;{% endif %}
+                    {% if d.salary %}<i class="bi bi-cash"></i> {{ d.salary }}{% endif %}
+                </p>
+                <p class="text-secondary mb-2"><i class="bi bi-calendar"></i> Deadline: {{ d.deadline }}</p>
+                <a href="/student/drive/{{ d.id }}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">no drives available right now</p>
+{% endif %}
+{% endblock %}
