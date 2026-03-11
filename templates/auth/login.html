@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4 mt-5">
+        <div class="card border-secondary" style="background-color: #16213e;">
+            <div class="card-header text-center text-light">
+                <h4><i class="bi bi-box-arrow-in-right"></i> Login</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/auth/login">
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-light">Username</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-light">Password</label>
+                        <input type="password" class="form-control bg-dark text-light border-secondary" 
+                               id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small class="text-secondary">
+                    don't have an account? <a href="/auth/register" class="text-info">register here</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

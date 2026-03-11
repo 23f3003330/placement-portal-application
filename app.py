@@ -1,7 +1,7 @@
 # main app file for the placement portal
 # sets up flask, db, blueprints, and seeds the admin user
 
-from flask import Flask
+from flask import Flask, redirect
 from werkzeug.security import generate_password_hash
 from models import db
 from models.model import User
@@ -14,14 +14,14 @@ app.config['SECRET_KEY'] = 'dev-secret-key'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///placement.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# hook up sqlalchemy with our flask app
+# hook up sqlalchemy with flask app
 db.init_app(app)
 
 with app.app_context():
     # creates all the tables if they dont exist yet
     db.create_all()
 
-    # seed admin user on first run, so we dont have to do it manually
+    # seed admin user on first run so we dont have to do it manually
     if not User.query.filter_by(username='admin').first():
         admin_user = User(
             username='admin',
@@ -41,10 +41,10 @@ app.register_blueprint(company_bp, url_prefix='/company')
 app.register_blueprint(student_bp, url_prefix='/student')
 
 
-# root route just so the homepage doesnt 404
+# send people to login if they hit the root url
 @app.route('/')
 def home():
-    return 'placement portal is running! go to /auth, /admin, /company, or /student'
+    return redirect('/auth/login')
 
 
 if __name__ == '__main__':

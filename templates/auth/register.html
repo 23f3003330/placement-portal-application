@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5 mt-4">
+        <div class="card border-secondary" style="background-color: #16213e;">
+            <div class="card-header text-center text-light">
+                <h4><i class="bi bi-person-plus"></i> Register</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/auth/register">
+
+                    <!-- pick your role -->
+                    <div class="mb-3">
+                        <label for="role" class="form-label text-light">I am a</label>
+                        <select class="form-select bg-dark text-light border-secondary" 
+                                id="role" name="role" required>
+                            <option value="Student">Student</option>
+                            <option value="Company">Company</option>
+                        </select>
+                    </div>
+
+                    <!-- login creds -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-light">Username</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-light">Password</label>
+                        <input type="password" class="form-control bg-dark text-light border-secondary" 
+                               id="password" name="password" required>
+                    </div>
+
+                    <hr class="border-secondary">
+                    <p class="text-secondary mb-2"><small>fill in whats relevant for your role</small></p>
+
+                    <!-- student fields -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label text-light">Full Name <small class="text-secondary">(student)</small></label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="name" name="name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label text-light">Department <small class="text-secondary">(student)</small></label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="department" name="department">
+                    </div>
+
+                    <!-- company fields -->
+                    <div class="mb-3">
+                        <label for="company_name" class="form-label text-light">Company Name <small class="text-secondary">(company)</small></label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="company_name" name="company_name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="hr_contact" class="form-label text-light">HR Contact <small class="text-secondary">(company)</small></label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="hr_contact" name="hr_contact">
+                    </div>
+                    <div class="mb-3">
+                        <label for="website" class="form-label text-light">Website <small class="text-secondary">(company, optional)</small></label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary" 
+                               id="website" name="website">
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Create Account</button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small class="text-secondary">
+                    already have an account? <a href="/auth/login" class="text-info">login</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
