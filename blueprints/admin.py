@@ -10,7 +10,7 @@ admin_bp = Blueprint('admin', __name__)
 
 @admin_bp.route('/dashboard')
 def dashboard():
-    # only admin can see this
+    # only admin can see this, checking session memory
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -25,11 +25,12 @@ def dashboard():
     pending_companies = CompanyProfile.query.filter_by(approval_status=False).all()
     pending_drives = PlacementDrive.query.filter_by(status='Pending').all()
 
-    # handle search if theres a query
+    # handle search if theres a query from the url params
     query = request.args.get('query', '')
     student_results = []
     company_results = []
     if query:
+        # ilike means case-insensitive search in sqlalchemy, like SQL LIKE but smarter
         student_results = StudentProfile.query.filter(
             StudentProfile.name.ilike(f'%{query}%')
         ).all()
@@ -52,6 +53,7 @@ def dashboard():
 
 @admin_bp.route('/approve_company/<int:company_id>', methods=['POST'])
 def approve_company(company_id):
+    # sets company approval flag to true
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -65,6 +67,7 @@ def approve_company(company_id):
 
 @admin_bp.route('/reject_company/<int:company_id>', methods=['POST'])
 def reject_company(company_id):
+    # deletes company if admin rejects them
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -84,6 +87,7 @@ def reject_company(company_id):
 
 @admin_bp.route('/toggle_blacklist_company/<int:company_id>', methods=['POST'])
 def toggle_blacklist_company(company_id):
+    # switches blacklist state on or off for a company
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -109,6 +113,7 @@ def toggle_blacklist_company(company_id):
 
 @admin_bp.route('/companies')
 def companies():
+    # just shows the list of all companies
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -119,6 +124,7 @@ def companies():
 
 @admin_bp.route('/students')
 def students():
+    # shows table of all registered students
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -129,6 +135,7 @@ def students():
 
 @admin_bp.route('/toggle_blacklist_student/<int:student_id>', methods=['POST'])
 def toggle_blacklist_student(student_id):
+    # stops a student from applying to drives if true
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -148,6 +155,7 @@ def toggle_blacklist_student(student_id):
 
 @admin_bp.route('/drives')
 def drives():
+    # shows all placement drives posted by companies
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -158,6 +166,7 @@ def drives():
 
 @admin_bp.route('/approve_drive/<int:drive_id>', methods=['POST'])
 def approve_drive(drive_id):
+    # makes drive visible to students
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -171,6 +180,7 @@ def approve_drive(drive_id):
 
 @admin_bp.route('/reject_drive/<int:drive_id>', methods=['POST'])
 def reject_drive(drive_id):
+    # rejects the drive so it wont be seen
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')
@@ -184,6 +194,7 @@ def reject_drive(drive_id):
 
 @admin_bp.route('/applications')
 def applications():
+    # lists every single application across all drives
     if session.get('role') != 'Admin':
         flash('access denied', 'danger')
         return redirect('/auth/login')

@@ -44,6 +44,7 @@ def allowed_file(filename):
 
 @student_bp.route('/dashboard')
 def dashboard():
+    # main page for student showing their quick stats
     student, error = check_student_access()
     if error:
         return error
@@ -65,6 +66,7 @@ def dashboard():
 
 @student_bp.route('/profile', methods=['GET'])
 def profile():
+    # just shows the student their own details
     student, error = check_student_access()
     if error:
         return error
@@ -74,6 +76,7 @@ def profile():
 
 @student_bp.route('/profile', methods=['POST'])
 def upload_resume():
+    # handles the file upload when they submit a pdf
     student, error = check_student_access()
     if error:
         return error
@@ -113,6 +116,7 @@ def upload_resume():
 
 @student_bp.route('/drives')
 def drives():
+    # shows the big list of all available jobs
     student, error = check_student_access()
     if error:
         return error
@@ -151,6 +155,7 @@ def drives():
 
 @student_bp.route('/drive/<int:drive_id>')
 def drive_detail(drive_id):
+    # shows the full details of one specific job post
     student, error = check_student_access()
     if error:
         return error
@@ -180,6 +185,7 @@ def drive_detail(drive_id):
 
 @student_bp.route('/apply/<int:drive_id>', methods=['POST'])
 def apply(drive_id):
+    # when they click apply, this creates the application row in db
     student, error = check_student_access()
     if error:
         return error
@@ -215,6 +221,7 @@ def apply(drive_id):
 
 @student_bp.route('/history')
 def history():
+    # lists every job the student has applied for so far
     student, error = check_student_access()
     if error:
         return error

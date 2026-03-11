@@ -4,7 +4,7 @@
 <h2 class="mb-4"><i class="bi bi-speedometer2"></i> Company Dashboard</h2>
 
 <!-- welcome card with stats -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         <h4 class="text-light">{{ company.company_name }}</h4>
         <p class="text-secondary mb-1">HR Contact: {{ company.hr_contact }}</p>
@@ -27,7 +27,7 @@
     <a href="/company/create_drive" class="btn btn-success"><i class="bi bi-plus-lg"></i> Post New Drive</a>
 </div>
 
-<div class="card border-secondary" style="background-color: #2b3035;">
+<div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         {% if drives %}
         <table class="table table-dark table-hover table-bordered">
@@ -63,7 +63,7 @@
                     <td>{{ d.applications|length }}</td>
                     <td>
                         {% if d.status in ['Pending', 'Approved'] %}
-                        <a href="/company/edit_drive/{{ d.id }}" class="btn btn-outline-light btn-sm">Edit</a>
+                        <a href="/company/edit_drive/{{ d.id }}" class="btn btn-primary btn-sm">Edit</a>
                         {% endif %}
 
                         {% if d.status == 'Approved' %}

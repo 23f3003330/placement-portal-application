@@ -11,19 +11,19 @@
 {% endif %}
 
 <!-- search form -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         <form method="GET" action="/student/drives" class="row g-2">
             <div class="col-md-4">
-                <input type="text" name="q" class="form-control bg-dark text-light border-secondary"
+                <input type="text" name="q" class="form-control" style="background:#2e3238; color:#f8f9fa; border-color:#4a4e54;"
                        placeholder="search by title or keywords" value="{{ request.args.get('q', '') }}">
             </div>
             <div class="col-md-4">
-                <input type="text" name="company" class="form-control bg-dark text-light border-secondary"
+                <input type="text" name="company" class="form-control" style="background:#2e3238; color:#f8f9fa; border-color:#4a4e54;"
                        placeholder="filter by company" value="{{ request.args.get('company', '') }}">
             </div>
             <div class="col-md-2">
-                <button type="submit" class="btn btn-outline-light w-100">Search</button>
+                <button type="submit" class="btn btn-outline-secondary w-100">Search</button>
             </div>
             <div class="col-md-2">
                 {% if request.args.get('q') or request.args.get('company') %}
@@ -39,7 +39,7 @@
 <div class="row">
     {% for d in drives %}
     <div class="col-md-6 mb-3">
-        <div class="card border-secondary" style="background-color: #2b3035;">
+        <div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
             <div class="card-body">
                 <h5 class="text-light">{{ d.job_title }}</h5>
                 <p class="text-secondary mb-1"><i class="bi bi-building"></i> {{ d.company.company_name }}</p>

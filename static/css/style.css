@@ -1,1 +1,22 @@
-/*  will add custom styles later */
+/* Fix placeholder text visibility against dark backgrounds */
+::placeholder {
+  color: #adb5bd !important;
+  opacity: 1 !important;
+}
+
+/* Override default Bootstrap secondary text to match new palette */
+.text-secondary {
+  color: #adb5bd !important;
+}
+
+/* Ensure anything marked text-light is perfectly bright */
+.text-light {
+  color: #f8f9fa !important;
+}
+
+/* Replaced cyan/blue stat card icons with soft whitish-gray */
+.text-info {
+  color: #e9ecef !important;
+}
+
+/* Update any specific badges/highlights that were using older colors if necessary */

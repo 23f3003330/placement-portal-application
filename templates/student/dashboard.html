@@ -11,7 +11,7 @@
 {% endif %}
 
 <!-- student info card -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         <h4 class="text-light">{{ student.name }}</h4>
         <p class="text-secondary mb-1">Department: {{ student.department }}</p>
@@ -31,12 +31,12 @@
 <!-- quick action buttons -->
 <div class="mb-4">
     <a href="/student/drives" class="btn btn-primary"><i class="bi bi-search"></i> Browse Drives</a>
-    <a href="/student/profile" class="btn btn-outline-light"><i class="bi bi-person"></i> My Profile</a>
-    <a href="/student/history" class="btn btn-outline-light"><i class="bi bi-clock-history"></i> My Applications</a>
+    <a href="/student/profile" class="btn btn-outline-secondary"><i class="bi bi-person"></i> My Profile</a>
+    <a href="/student/history" class="btn btn-outline-secondary"><i class="bi bi-clock-history"></i> My Applications</a>
 </div>
 
 <!-- recent activity -->
-<div class="card border-secondary" style="background-color: #2b3035;">
+<div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-header text-light">Recent Applications</div>
     <div class="card-body">
         {% if recent_apps %}

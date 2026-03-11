@@ -43,6 +43,7 @@ def check_company_access():
 
 @company_bp.route('/dashboard')
 def dashboard():
+    # homepage for the company, shows their stats
     company, error = check_company_access()
     if error:
         return error
@@ -67,6 +68,7 @@ def dashboard():
 
 @company_bp.route('/create_drive', methods=['GET'])
 def create_drive_form():
+    # just shows the form to post a new job
     company, error = check_company_access()
     if error:
         return error
@@ -76,6 +78,7 @@ def create_drive_form():
 
 @company_bp.route('/create_drive', methods=['POST'])
 def create_drive():
+    # takes form data and saves the new drive to db
     company, error = check_company_access()
     if error:
         return error
@@ -109,6 +112,7 @@ def create_drive():
 
 @company_bp.route('/edit_drive/<int:drive_id>', methods=['GET'])
 def edit_drive_form(drive_id):
+    # shows the form pre-filled with existing drive info
     company, error = check_company_access()
     if error:
         return error
@@ -130,6 +134,7 @@ def edit_drive_form(drive_id):
 
 @company_bp.route('/edit_drive/<int:drive_id>', methods=['POST'])
 def edit_drive(drive_id):
+    # updates the database with whatever the company changed
     company, error = check_company_access()
     if error:
         return error
@@ -156,6 +161,7 @@ def edit_drive(drive_id):
 
 @company_bp.route('/close_drive/<int:drive_id>', methods=['POST'])
 def close_drive(drive_id):
+    # marks drive as closed so students cant apply anymore
     company, error = check_company_access()
     if error:
         return error
@@ -174,6 +180,7 @@ def close_drive(drive_id):
 
 @company_bp.route('/delete_drive/<int:drive_id>', methods=['POST'])
 def delete_drive(drive_id):
+    # completely removes the drive from database if its still pending
     company, error = check_company_access()
     if error:
         return error
@@ -197,6 +204,7 @@ def delete_drive(drive_id):
 
 @company_bp.route('/applicants/<int:drive_id>')
 def applicants(drive_id):
+    # lists everyone who applied to this specific job
     company, error = check_company_access()
     if error:
         return error
@@ -215,6 +223,7 @@ def applicants(drive_id):
 
 @company_bp.route('/update_application/<int:app_id>', methods=['POST'])
 def update_application(app_id):
+    # company changing student status to selected, rejected, etc
     company, error = check_company_access()
     if error:
         return error

@@ -6,7 +6,7 @@
 <!-- stat cards row -->
 <div class="row mb-4">
     <div class="col-md-3 mb-3">
-        <div class="card border-secondary" style="background-color: #2b3035;">
+        <div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
             <div class="card-body text-center">
                 <i class="bi bi-building fs-3 text-info"></i>
                 <h3 class="mt-2">{{ total_companies }}</h3>
@@ -15,7 +15,7 @@
         </div>
     </div>
     <div class="col-md-3 mb-3">
-        <div class="card border-secondary" style="background-color: #2b3035;">
+        <div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
             <div class="card-body text-center">
                 <i class="bi bi-people fs-3 text-info"></i>
                 <h3 class="mt-2">{{ total_students }}</h3>
@@ -24,7 +24,7 @@
         </div>
     </div>
     <div class="col-md-3 mb-3">
-        <div class="card border-secondary" style="background-color: #2b3035;">
+        <div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
             <div class="card-body text-center">
                 <i class="bi bi-briefcase fs-3 text-info"></i>
                 <h3 class="mt-2">{{ total_drives }}</h3>
@@ -33,7 +33,7 @@
         </div>
     </div>
     <div class="col-md-3 mb-3">
-        <div class="card border-secondary" style="background-color: #2b3035;">
+        <div class="card border-secondary" style="background:#2e3238; color:#f8f9fa;">
             <div class="card-body text-center">
                 <i class="bi bi-file-text fs-3 text-info"></i>
                 <h3 class="mt-2">{{ total_applications }}</h3>
@@ -44,19 +44,19 @@
 </div>
 
 <!-- search bar -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         <form method="GET" action="/admin/dashboard" class="d-flex">
-            <input type="text" name="query" class="form-control bg-dark text-light border-secondary me-2" 
+            <input type="text" name="query" class="form-control me-2" style="background:#2e3238; color:#f8f9fa; border-color:#4a4e54;"
                    placeholder="search students or companies..." value="{{ query }}">
-            <button type="submit" class="btn btn-outline-light">Search</button>
+            <button type="submit" class="btn btn-outline-secondary">Search</button>
         </form>
     </div>
 </div>
 
 <!-- search results if any -->
 {% if query %}
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-header text-light">Search results for "{{ query }}"</div>
     <div class="card-body">
         {% if student_results %}
@@ -122,7 +122,7 @@
 {% endif %}
 
 <!-- pending company approvals -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-header text-light"><i class="bi bi-building"></i> Pending Company Approvals</div>
     <div class="card-body">
         {% if pending_companies %}
@@ -162,7 +162,7 @@
 </div>
 
 <!-- pending drive approvals -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-header text-light"><i class="bi bi-briefcase"></i> Pending Drive Approvals</div>
     <div class="card-body">
         {% if pending_drives %}

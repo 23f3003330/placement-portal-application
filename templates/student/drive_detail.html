@@ -4,7 +4,7 @@
 <h2 class="mb-4">{{ drive.job_title }}</h2>
 
 <!-- drive info card -->
-<div class="card border-secondary mb-4" style="background-color: #2b3035;">
+<div class="card border-secondary mb-4" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         <h4 class="text-light">{{ drive.job_title }}</h4>
         <p class="text-secondary mb-1"><i class="bi bi-building"></i> {{ drive.company.company_name }}</p>
@@ -26,7 +26,7 @@
 </div>
 
 <!-- apply section -->
-<div class="card border-secondary mb-3" style="background-color: #2b3035;">
+<div class="card border-secondary mb-3" style="background:#2e3238; color:#f8f9fa;">
     <div class="card-body">
         {% if student.is_blacklisted %}
             <p class="text-danger mb-0"><i class="bi bi-exclamation-triangle"></i> you are blacklisted and cannot apply</p>

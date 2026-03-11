@@ -11,10 +11,10 @@
     <!-- custom css -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body style="background-color: #212529; color: #dee2e6; min-height: 100vh;">
+<body style="background:#262a2e; color:#f8f9fa; min-height: 100vh;">
 
     <!-- navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1a1e23;">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background:#1e2125;">
         <div class="container">
             <a class="navbar-brand" href="/">
                 <i class="bi bi-mortarboard-fill"></i> PlacementPortal
@@ -42,7 +42,7 @@
                             <a class="nav-link" href="/admin/applications"><i class="bi bi-file-text"></i> Applications</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-warning" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                            <a class="nav-link" style="color: #ffc107;" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
                         </li>
 
                     {% elif session.get('role') == 'Company' %}
@@ -53,7 +53,7 @@
                             <a class="nav-link" href="/company/drives"><i class="bi bi-briefcase"></i> My Drives</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-warning" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                            <a class="nav-link" style="color: #ffc107;" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
                         </li>
 
                     {% elif session.get('role') == 'Student' %}
@@ -67,7 +67,7 @@
                             <a class="nav-link" href="/student/history"><i class="bi bi-clock-history"></i> My Applications</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-warning" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                            <a class="nav-link" style="color: #ffc107;" href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
                         </li>
 
                     {% else %}
