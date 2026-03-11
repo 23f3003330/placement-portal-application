@@ -45,7 +45,7 @@ class StudentProfile(db.Model):
 
 class PlacementDrive(db.Model):
     # each drive is posted by a company
-    # status goes: Pending -> Approved/Rejected, can also be Closed
+    # status goes: Pending - > Approved/Rejected, can also be Closed
     id = db.Column(db.Integer, primary_key=True)
     company_id = db.Column(db.Integer, db.ForeignKey('company_profile.id'), nullable=False)
     job_title = db.Column(db.String(150), nullable=False)

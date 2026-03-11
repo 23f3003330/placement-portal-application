@@ -1,4 +1,4 @@
-# auth blueprint - handles login, register, logout
+# auth blueprint  handles login, register, logout
 # all the auth routes go here
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
