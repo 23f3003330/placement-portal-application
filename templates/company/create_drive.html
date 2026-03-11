@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-plus-lg"></i> Post New Drive</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-secondary" style="background-color: #2b3035;">
+            <div class="card-body">
+                <form method="POST" action="/company/create_drive">
+                    <div class="mb-3">
+                        <label for="job_title" class="form-label text-light">Job Title</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               id="job_title" name="job_title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label text-light">Description</label>
+                        <textarea class="form-control bg-dark text-light border-secondary"
+                                  id="description" name="description" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="eligibility_criteria" class="form-label text-light">Eligibility Criteria</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               id="eligibility_criteria" name="eligibility_criteria">
+                    </div>
+                    <div class="mb-3">
+                        <label for="salary" class="form-label text-light">Salary</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               id="salary" name="salary" placeholder="e.g. 8 LPA or negotiable">
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label text-light">Location</label>
+                        <input type="text" class="form-control bg-dark text-light border-secondary"
+                               id="location" name="location">
+                    </div>
+                    <div class="mb-3">
+                        <label for="deadline" class="form-label text-light">Deadline</label>
+                        <input type="date" class="form-control bg-dark text-light border-secondary"
+                               id="deadline" name="deadline" required>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="/company/dashboard" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">Submit for Approval</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
